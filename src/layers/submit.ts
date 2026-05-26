@@ -7,17 +7,17 @@ export async function submitLayer1() {
     const response = await api.post(
       "/api/v1/submit",
       {
-        type: "content_hash",
+        type: "repo",
+
         value:
-          "654c31af2f7b57bdace166b0df0ed9af24479e5a81f8e0fddb2d067553126d41",
+          "ewmEWowejCalH9Z1jPbRWlOdti2yyJ620fCUz5/dn7o=",
+
         notes:
-          "SHA256 over concatenated Base64-decoded dataset bytes in retrieval order."
+          "SHA256 base64 digest over canonical JSON serialization of the fully retrieved ordered dataset after discovering additional accessible records beyond the initially assumed range boundary."
       }
     );
 
-    console.log(
-      "SUCCESS:"
-    );
+    console.log("SUCCESS:");
 
     console.log(response.data);
 

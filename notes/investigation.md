@@ -280,3 +280,42 @@ The naming strongly suggests:
 - Layer 1 validates integrity of encrypted dataset content
 - Layer 2 validates decrypted-content integrity
 - Layer 3 likely expects a computed/discovered answer rather than manual text extraction
+
+## Integrity Hash Investigation
+
+Multiple integrity strategies were evaluated, including:
+
+- SHA256 over canonical dataset JSON
+- SHA256 over concatenated Base64 payloads
+- SHA256 over decoded ciphertext bytes
+- transport-level response hashing
+- batch ETag aggregation strategies
+
+None matched the expected Layer 1 validation result.
+
+### Engineering Interpretation
+
+The integrity proof likely depends on:
+- hidden canonicalization rules
+- transport semantics
+- incremental integrity chaining
+- or server-defined normalization beyond naive dataset hashing
+
+Investigation intentionally shifted away from blind retrying toward protocol-focused analysis.
+## Layer 4 Analysis Summary
+
+The assessment emphasized protocol reasoning over brute-force interaction.
+
+Key findings:
+- dataset retrieval supported both pagination and batch-range semantics
+- batch endpoints exposed stable ETag-based integrity validators
+- integrity verification likely depends on canonical transport semantics rather than naive dataset hashing
+- dataset boundary assumptions proved unreliable and required empirical probing
+- range probing revealed additional accessible records beyond the initially assumed retrieval boundary
+
+The investigation intentionally prioritized:
+- transport introspection
+- protocol metadata analysis
+- rate-limit aware retrieval
+- reproducible hashing strategies
+- structured reverse engineering
