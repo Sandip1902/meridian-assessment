@@ -2,45 +2,52 @@ import fs from "fs";
 import { api } from "../api/client.js";
 import { sleep } from "../utils/retry.js";
 
-export async function fetchDataset() {
-  let page = 1;
-  let hasMore = true;
+export async function fetchDatasetBatch() {
 
   const allData: string[] = [];
 
-  while (hasMore) {
+  const ranges = [
+    "0-99",
+    "100-199",
+    "200-299",
+    "300-399",
+    "400-499",
+    "500-549",
+  ];
+
+  for (const range of ranges) {
+
     try {
-      console.log(`Fetching page ${page}...`);
+
+      console.log(`Fetching range ${range}`);
 
       const response = await api.get(
         "/api/v1/dataset",
         {
-          params: { page },
+          params: {
+            batch: true,
+            range,
+          },
         }
       );
 
       const body = response.data;
 
-      allData.push(...body.data);
-
-      hasMore = body.has_more;
-
       console.log(
-        `Collected: ${allData.length}`
+        `Received ${body.count} records`
       );
 
-      page++;
+      allData.push(...body.data);
 
     } catch (error: any) {
 
-      // RATE LIMIT HANDLING
       if (error.response?.status === 429) {
 
         const retryAfter =
           error.response.data.retry_after || 1;
 
         console.log(
-          `Rate limited. Waiting ${retryAfter}s...`
+          `Rate limited. Waiting ${retryAfter}s`
         );
 
         await sleep(retryAfter * 1000);
@@ -57,7 +64,9 @@ export async function fetchDataset() {
     JSON.stringify(allData, null, 2)
   );
 
-  console.log("Dataset saved.");
+  console.log(
+    `Saved ${allData.length} records`
+  );
 
   return allData;
 }

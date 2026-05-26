@@ -1,14 +1,9 @@
-import { api } from "./api/client.js";
+import { submitLayer1 }
+from "./layers/submit.js";
 
 async function main() {
-  try {
-    const response = await api.get("/api/v1/dataset");
 
-    console.log(response.data);
-
-  } catch (error: any) {
-    console.log(error.response?.data || error.message);
-  }
+  await submitLayer1();
 }
 
 main();
