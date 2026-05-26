@@ -1,10 +1,10 @@
 import { computeHashes }
 from "./utils/hashing.js";
 
-import { submitLayer1 } from "./layers/submit.js";
+import { submitRepo } from "./layers/submit.js";
 async function main() {
 
-  submitLayer1();
+    submitRepo();
 }
 
 main();

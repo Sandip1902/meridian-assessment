@@ -1,6 +1,6 @@
 import { api } from "../api/client.js";
 
-export async function submitLayer1() {
+export async function submitRepo() {
 
   try {
 
@@ -10,10 +10,10 @@ export async function submitLayer1() {
         type: "repo",
 
         value:
-          "ewmEWowejCalH9Z1jPbRWlOdti2yyJ620fCUz5/dn7o=",
+          "https://github.com/YOUR_USERNAME/meridian-assessment",
 
         notes:
-          "SHA256 base64 digest over canonical JSON serialization of the fully retrieved ordered dataset after discovering additional accessible records beyond the initially assumed range boundary."
+          "Final repository containing protocol investigation, integrity analysis, batch retrieval tooling, and Layer 4 findings."
       }
     );
 
@@ -24,12 +24,6 @@ export async function submitLayer1() {
   } catch (error: any) {
 
     console.log(
-      "Status:",
-      error.response?.status
-    );
-
-    console.log(
-      "Data:",
       error.response?.data
     );
   }

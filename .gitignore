@@ -5,3 +5,8 @@ data/
 .DS_Store
 coverage/
 *.log
+
+
+ 
+data/dataset.json
+data/dataset-full.json
